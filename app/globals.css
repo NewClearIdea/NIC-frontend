@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+@import "lenis/dist/lenis.css";
+
+/* Satoshi from Fontshare: drop the file in public/fonts to enable */
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-base: #eef0fe;
+  --color-surface: #ffffff;
+  --color-line: #d9ddfb;
+  --color-fg: #0a0e29;
+  --color-mute: #5b6180;
+  --color-brand: #99a6f9;
+  --color-accent: #fe885c;
+  --color-accent-soft: #f2733f;
+  --color-ok: #1f9d63;
+  --color-ink: #0a0e29;
+  --color-hero-from: #d9ddfe;
+  --color-hero-via: #bcc4fb;
+
+  --font-sans: "Satoshi", "Plus Jakarta Sans Variable", system-ui, sans-serif;
+}
+
+/* Google fonts loaded by next/font in app/layout.tsx */
+@theme inline {
+  --font-display: var(--font-swash), "Satoshi", serif;
+  --font-mono: var(--font-doto), ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+
+/* Page colour per section; ScrollFX tweens --page-bg between these */
+:root {
+  --sec-hero: #e4e7fe;
+  --sec-soft: #eef0fe;
+  --sec-white: #ffffff;
+  --sec-brand: #99a6f9;
+  --sec-ink: #0a0e29;
+}
+
+/* Dark palette: follows the system unless the toggle sets data-theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-base: #0b0e24;
+    --color-surface: #151a3d;
+    --color-line: #272d5c;
+    --color-fg: #e8eaff;
+    --color-mute: #9aa0c6;
+    --color-brand: #262d6e;
+    --color-accent-soft: #ff9b6e;
+    --color-ok: #3ccf8e;
+    --color-ink: #05071a;
+    --color-hero-from: #0b0e24;
+    --color-hero-via: #171c49;
+    --sec-hero: #0e1230;
+    --sec-soft: #0b0e24;
+    --sec-white: #11152f;
+    --sec-brand: #262d6e;
+    --sec-ink: #05071a;
+    --glass-top: rgba(255, 255, 255, 0.12);
+    --glass-end: rgba(255, 255, 255, 0.02);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --color-base: #0b0e24;
+  --color-surface: #151a3d;
+  --color-line: #272d5c;
+  --color-fg: #e8eaff;
+  --color-mute: #9aa0c6;
+  --color-brand: #262d6e;
+  --color-accent-soft: #ff9b6e;
+  --color-ok: #3ccf8e;
+  --color-ink: #05071a;
+  --color-hero-from: #0b0e24;
+  --color-hero-via: #171c49;
+  --sec-hero: #0e1230;
+  --sec-soft: #0b0e24;
+  --sec-white: #11152f;
+  --sec-brand: #262d6e;
+  --sec-ink: #05071a;
+  --glass-top: rgba(255, 255, 255, 0.12);
+  --glass-end: rgba(255, 255, 255, 0.02);
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--page-bg, var(--sec-hero));
+  transition: color 0.3s;
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Infinite marquee: content is rendered twice */
+/* Berkshire Swash ships in one weight; its swashes need a little more line height */
+.font-display {
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+/* Doto is a dot-matrix face: thin weights break up at label sizes */
+.font-mono {
+  font-weight: 900;
+}
+
+/* Frosted vertical strips from the brand board */
+.glass-strip {
+  background: linear-gradient(180deg, var(--glass-top, rgba(255, 255, 255, 0.55)), var(--glass-end, rgba(255, 255, 255, 0.08)));
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 45s linear infinite;
+}
+.marquee.reverse {
+  animation-direction: reverse;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+.fade-edges {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.5s ease both;
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+.nudge {
+  animation: nudge 1.6s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.orbit {
+  transform-origin: center;
+  animation: spin-slow 18s linear infinite;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee,
+  .orbit,
+  .nudge {
+    animation: none;
+  }
+}
+
+/* Section backgrounds (data-bg). The page colour around a revealing section shows the previous one. */
+[data-bg="hero"] { background-color: transparent; }
+[data-bg="soft"] { background-color: var(--sec-soft); }
+[data-bg="white"] { background-color: var(--sec-white); }
+[data-bg="brand"] { background-color: var(--sec-brand); }
+[data-bg="ink"] { background-color: var(--sec-ink); }
+
+/* SplitText line masks: a little room so the blackletter descenders are not clipped */
+/* SplitText line masks: room above and below so the script swashes are not clipped */
+.split-line-mask {
+  padding: 0.12em 0 0.2em;
+  margin: -0.12em 0 -0.2em;
+}
