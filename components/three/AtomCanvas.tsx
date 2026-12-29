@@ -1,8 +1,9 @@
 "use client";
-import { useEffect, useMemo, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Environment, Float, MeshTransmissionMaterial } from "@react-three/drei";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 /** Values written by the hero ScrollTrigger (0 at the top of the page, 1 once the hero has left). */
 export type AtomScroll = {
@@ -136,7 +137,7 @@ function Atom({
 
     // Damped tilt toward the cursor
     const k = 4;
-    tilt.current.rotation.x = THREE.MathUtils.damp(tilt.current.rotation.x, -pointer.y * MAX_TILT, k, delta);
+    tilt.current.rotation.x = THREE.MathUtils.damp(tilt.current.rotation.x, pointer.y * MAX_TILT, k, delta);
     tilt.current.rotation.y = THREE.MathUtils.damp(tilt.current.rotation.y, pointer.x * MAX_TILT, k, delta);
 
     if (!reduced) {
@@ -221,7 +222,12 @@ export default function AtomCanvas({ scroll, active }: { scroll: AtomScroll; act
       camera={{ position: [0, 0, 7], fov: 35 }}
       style={{ background: "transparent" }}
     >
-      <Environment preset="city" environmentIntensity={0.35} />
+      {/* The HDR comes from a CDN; without it (blocked, offline) the lights below still carry the scene */}
+      <ErrorBoundary>
+        <Suspense fallback={null}>
+          <Environment preset="city" environmentIntensity={0.35} />
+        </Suspense>
+      </ErrorBoundary>
       <ambientLight intensity={0.15} />
       {/* Warm key from the top right */}
       <directionalLight position={[4, 5, 3]} intensity={2.2} color="#fff0e2" />

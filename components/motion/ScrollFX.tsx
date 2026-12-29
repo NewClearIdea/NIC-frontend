@@ -29,7 +29,17 @@ export function ScrollFX() {
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
+
+    // Opening /#faq: the browser jumps before the walkthrough pin adds its scroll distance, so jump again.
+    // Reloads and back/forward keep the position the browser restores.
+    const nav = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const target = nav?.type === "navigate" && document.getElementById(window.location.hash.slice(1));
+    const jump = () => target && lenis.scrollTo(target, { offset: -64, immediate: true });
+    if (document.readyState === "complete") jump();
+    else window.addEventListener("load", jump, { once: true });
+
     return () => {
+      window.removeEventListener("load", jump);
       gsap.ticker.remove(tick);
       lenis.destroy();
     };
@@ -41,7 +51,7 @@ export function ScrollFX() {
     const setBg = (key: string, instant = false) => {
       current = key;
       const color = sectionColor(key);
-      if (instant) gsap.set(body, { "--page-bg": color });
+      if (instant) gsap.set(body, { "--page-bg": color, overwrite: true });
       else gsap.to(body, { "--page-bg": color, duration: 0.6, ease: "power2.out", overwrite: true });
     };
     setBg("hero", true);
@@ -72,7 +82,7 @@ export function ScrollFX() {
           {
             clipPath: "inset(0% 0% round 0px)",
             ease: "none",
-            scrollTrigger: { trigger: sec, start: "top bottom", end: "top 25%", scrub: true },
+            scrollTrigger: { trigger: sec, start: "top bottom", end: "clamp(top 25%)", scrub: true },
           },
         );
       });
@@ -114,6 +124,9 @@ export function ScrollFX() {
       window.removeEventListener("themechange", onTheme);
       mq.removeEventListener("change", onTheme);
       mm.revert();
+      // Other pages use their own background
+      gsap.killTweensOf(body);
+      body.style.removeProperty("--page-bg");
     };
   });
 

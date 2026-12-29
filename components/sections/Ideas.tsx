@@ -1,5 +1,5 @@
 import { ideas } from "@/lib/content";
-import { Eyebrow } from "../ui/Button";
+import { Button, Eyebrow } from "../ui/Button";
 
 export function Ideas() {
   const half = Math.ceil(ideas.length / 2);
@@ -19,7 +19,8 @@ export function Ideas() {
 
       <div className="fade-edges space-y-4 overflow-hidden">
         {rows.map((row, r) => (
-          <div key={r} className={`marquee gap-4 ${r === 1 ? "reverse" : ""}`}>
+          // pr-4 matches the gap so half the row is exactly one copy and the loop has no jump
+          <div key={r} className={`marquee gap-4 pr-4 ${r === 1 ? "reverse" : ""}`}>
             {[...row, ...row].map((idea, i) => (
               <article
                 data-card
@@ -35,6 +36,12 @@ export function Ideas() {
             ))}
           </div>
         ))}
+      </div>
+
+      <div className="mx-auto mt-10 max-w-6xl px-5">
+        <Button href="/ideas" variant="ghost">
+          Browse all ideas
+        </Button>
       </div>
     </section>
   );

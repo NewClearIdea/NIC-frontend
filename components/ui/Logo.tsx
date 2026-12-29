@@ -1,3 +1,5 @@
+import { SiteLink } from "./SiteLink";
+
 // Atom mark: a nod to "new clear" / nuclear
 export function LogoMark({ size = 28 }: { size?: number }) {
   return (
@@ -14,11 +16,11 @@ export function LogoMark({ size = 28 }: { size?: number }) {
 
 export function Logo({ className = "text-fg" }: { className?: string }) {
   return (
-    <a href="#top" className={`flex items-center gap-2.5 ${className}`}>
+    <SiteLink href="/#top" className={`flex items-center gap-2.5 ${className}`}>
       <LogoMark />
       <span className="font-display text-lg tracking-tight">
         New Clear <span className="text-accent">Idea</span>
       </span>
-    </a>
+    </SiteLink>
   );
 }

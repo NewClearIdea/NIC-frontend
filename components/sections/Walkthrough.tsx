@@ -44,7 +44,9 @@ export function Walkthrough() {
   useGSAP(() => {
     ScrollTrigger.create({
       trigger: stage.current,
-      start: "top 64px", // below sticky nav
+      // Below the sticky nav; on short screens align to the bottom so the visual is not cut off while pinned
+      start: () => (stage.current!.offsetHeight > window.innerHeight - 64 ? "bottom bottom" : "top 64px"),
+      invalidateOnRefresh: true,
       end: `+=${steps.length * 90}%`,
       pin: true,
       scrub: true,

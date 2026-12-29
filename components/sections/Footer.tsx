@@ -1,6 +1,7 @@
 import { contact, nav } from "@/lib/content";
 import { Button } from "../ui/Button";
 import { Logo } from "../ui/Logo";
+import { SiteLink } from "../ui/SiteLink";
 
 export function Cta() {
   return (
@@ -33,9 +34,9 @@ export function Footer() {
         </div>
         <nav className="grid grid-cols-2 gap-x-10 gap-y-2">
           {nav.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-white">
+            <SiteLink key={l.href} href={l.href} className="hover:text-white">
               {l.label}
-            </a>
+            </SiteLink>
           ))}
         </nav>
       </div>

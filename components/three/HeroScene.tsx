@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import type { AtomScroll } from "./AtomCanvas";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -41,7 +42,9 @@ export function HeroScene() {
     <div ref={layer} className="pointer-events-none fixed inset-0 -z-10" aria-hidden>
       {/* Soft periwinkle bloom behind the atom */}
       <div className="absolute right-[-10%] top-1/2 h-[70vmin] w-[70vmin] -translate-y-1/2 rounded-full bg-brand/40 blur-3xl md:right-[8%]" />
-      <AtomCanvas scroll={scroll} active={active} />
+      <ErrorBoundary>
+        <AtomCanvas scroll={scroll} active={active} />
+      </ErrorBoundary>
     </div>
   );
 }
