@@ -1,10 +1,14 @@
+import { SiteLink } from "./SiteLink";
+
+type Variant = "solid" | "ghost" | "light";
+
 type Props = {
   href: string;
   children: React.ReactNode;
-  variant?: "solid" | "ghost" | "light";
+  variant?: Variant;
 };
 
-export function Button({ href, children, variant = "solid" }: Props) {
+export function buttonClass(variant: Variant = "solid") {
   const base =
     "inline-flex items-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-colors";
   const styles = {
@@ -12,10 +16,14 @@ export function Button({ href, children, variant = "solid" }: Props) {
     ghost: "border border-fg/15 bg-surface/60 text-fg hover:border-accent hover:text-accent",
     light: "border border-white/25 text-white hover:border-accent hover:text-accent",
   }[variant];
+  return `${base} ${styles}`;
+}
+
+export function Button({ href, children, variant = "solid" }: Props) {
   return (
-    <a href={href} className={`${base} ${styles}`}>
+    <SiteLink href={href} className={buttonClass(variant)}>
       {children}
-    </a>
+    </SiteLink>
   );
 }
 

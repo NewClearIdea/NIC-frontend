@@ -6,12 +6,15 @@ export const contact = {
   whatsapp: "https://wa.me/234XXXXXXXXXX",
 };
 
+export const bookingHref = "/#contact";
+
+// Section links start with "/" so they also work from other pages
 export const nav = [
-  { label: "How it works", href: "#how" },
-  { label: "Services", href: "#services" },
-  { label: "Ideas", href: "#ideas" },
-  { label: "Coverage", href: "#coverage" },
-  { label: "FAQ", href: "#faq" },
+  { label: "How it works", href: "/#how" },
+  { label: "Services", href: "/#services" },
+  { label: "Ideas", href: "/ideas" },
+  { label: "Coverage", href: "/#coverage" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 export const services = {
